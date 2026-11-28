@@ -1,0 +1,81 @@
+SET
+С1. Результаты алгоритмов А4-А6 на демонстрационных данных
+ lot_no | lot_size |  status  | accepted_qty 
+--------+----------+----------+--------------
+ П-0001 |     3334 | accepted |         3332
+ П-0002 |     3333 | accepted |         3306
+ П-0003 |     3333 | accepted |         3331
+ П-0004 |     1500 | accepted |         1499
+ П-0005 |     1500 | rejected |             
+(5 rows)
+
+ order_no | status 
+----------+--------
+ З-1001   | replan
+(1 row)
+
+ inspection_id | lot_no | bearing_code | inspected_on | rate_pct | excess 
+---------------+--------+--------------+--------------+----------+--------
+             5 | П-0005 | 7206         | 2026-11-03   |     4.80 |   3.20
+             2 | П-0002 | 205          | 2026-11-02   |     2.50 |   2.50
+(2 rows)
+
+ bearing_code | inspections | inspected | defective | rate_pct | allowed_pct 
+--------------+-------------+-----------+-----------+----------+-------------
+ 205          |           4 |      3933 |        36 |     0.92 |        1.00
+ 7206         |           2 |       250 |         7 |     2.80 |        1.50
+(2 rows)
+
+ defect_code |            defect_name             | qty | cumulative_pct | pareto_class 
+-------------+------------------------------------+-----+----------------+--------------
+ D02         | Повышенное радиальное биение       |  17 |           39.5 | A
+ D04         | Повышенный уровень вибрации        |  14 |           72.1 | A
+ D01         | Отклонение диаметра отверстия      |   8 |           90.7 | A
+ D03         | Прижоги и трещины после шлифования |   4 |          100.0 | B
+(4 rows)
+
+С2. Брак больше проверенного (ожидается ошибка CHECK)
+psql:sql/04_tests.sql:13: ERROR:  new row for relation "inspection" violates check constraint "inspection_check"
+DETAIL:  Failing row contains (4, 4, 1, 2026-11-02, sample, 125, 201, 1.608000, accepted).
+CONTEXT:  SQL statement "UPDATE inspection SET defective_qty = total WHERE inspection_id = insp_id"
+PL/pgSQL function trg_defect_total() line 8 at SQL statement
+С3. Выборка меньше требуемой по ГОСТ Р ИСО 2859-1 (ожидается ошибка)
+INSERT 0 1
+UPDATE 1
+psql:sql/04_tests.sql:20: ERROR:  Проверено 79 шт., требуется не менее 80
+CONTEXT:  PL/pgSQL function trg_inspection_check() line 23 at RAISE
+С4. Проверка забракованной партии (ожидается ошибка)
+psql:sql/04_tests.sql:24: ERROR:  Партия П-0005 в статусе rejected не проверяется
+CONTEXT:  PL/pgSQL function trg_inspection_check() line 8 at RAISE
+С5. Недопустимый переход статуса rejected -> shipped (ожидается ошибка)
+psql:sql/04_tests.sql:27: ERROR:  Переход rejected -> shipped недопустим для партии П-0005
+CONTEXT:  PL/pgSQL function trg_lot_status() line 4 at RAISE
+С6. Превышение мощности участка Л1 (ожидается ошибка)
+psql:sql/04_tests.sql:31: ERROR:  Мощность участка Л1 на 2026-11-02 превышена: 6667 + 2000 > 8000
+CONTEXT:  PL/pgSQL function trg_line_capacity() line 10 at RAISE
+С7. Проверку вносит сотрудник, не являющийся контролёром (ожидается ошибка)
+psql:sql/04_tests.sql:35: ERROR:  Сотрудник 2 не является контролёром ОТК
+CONTEXT:  PL/pgSQL function trg_inspection_check() line 12 at RAISE
+С8. Отгрузка заказа с забракованной партией (ожидается ошибка)
+psql:sql/04_tests.sql:38: ERROR:  Заказ 1 не готов к отгрузке
+CONTEXT:  PL/pgSQL function trg_shipment_check() line 4 at RAISE
+С9. Повторное решение по проверке (ожидается ошибка)
+psql:sql/04_tests.sql:41: ERROR:  По проверке 1 решение уже принято
+CONTEXT:  PL/pgSQL function decide_lot(integer) line 10 at RAISE
+С10. Позитивный сценарий: заказ из одной принятой партии отгружается
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+ decide_lot 
+------------
+ accepted
+(1 row)
+
+INSERT 0 1
+ order_no | status  | lot_no | status  | accepted_qty 
+----------+---------+--------+---------+--------------
+ З-1002   | shipped | П-0201 | shipped |         1000
+(1 row)
+

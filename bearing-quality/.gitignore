@@ -1,0 +1,5 @@
+java/out/
+__pycache__/
+*.pyc
+.idea/
+.vscode/

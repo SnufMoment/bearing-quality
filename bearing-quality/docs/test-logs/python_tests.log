@@ -1,0 +1,32 @@
+test_classify_boundaries (test_bearing_quality.DecisionTest.test_classify_boundaries) ... ok
+test_invalid_transition (test_bearing_quality.DecisionTest.test_invalid_transition) ... ok
+test_rejected_lot_replans_order (test_bearing_quality.DecisionTest.test_rejected_lot_replans_order) ... ok
+test_rework_requires_full_inspection (test_bearing_quality.DecisionTest.test_rework_requires_full_inspection) ... ok
+test_rework_then_accept_and_ship (test_bearing_quality.DecisionTest.test_rework_then_accept_and_ship) ... ok
+test_defective_more_than_inspected (test_bearing_quality.InspectionTest.test_defective_more_than_inspected) ... ok
+test_more_than_lot_size (test_bearing_quality.InspectionTest.test_more_than_lot_size) ... ok
+test_planned_lot_not_inspected (test_bearing_quality.InspectionTest.test_planned_lot_not_inspected) ... ok
+test_rate_and_good (test_bearing_quality.InspectionTest.test_rate_and_good) ... ok
+test_sample_too_small (test_bearing_quality.InspectionTest.test_sample_too_small) ... ok
+test_unknown_defect (test_bearing_quality.InspectionTest.test_unknown_defect) ... ok
+test_problem_lots_period_filter (test_bearing_quality.ReportsTest.test_problem_lots_period_filter) ... ok
+test_problem_lots_sorted (test_bearing_quality.ReportsTest.test_problem_lots_sorted) ... ok
+test_problem_lots_top (test_bearing_quality.ReportsTest.test_problem_lots_top) ... ok
+test_report_totals_and_pareto (test_bearing_quality.ReportsTest.test_report_totals_and_pareto) ... ok
+test_boundaries (test_bearing_quality.SamplingPlanTest.test_boundaries) ... ok
+test_invalid_size (test_bearing_quality.SamplingPlanTest.test_invalid_size) ... ok
+test_small_lot_full_inspection (test_bearing_quality.SamplingPlanTest.test_small_lot_full_inspection) ... ok
+test_very_large_lot (test_bearing_quality.SamplingPlanTest.test_very_large_lot) ... ok
+test_lot_larger_than_capacity (test_bearing_quality.SplitAndPlanTest.test_lot_larger_than_capacity) ... ok
+test_order_validation (test_bearing_quality.SplitAndPlanTest.test_order_validation) ... ok
+test_plan_marks_late_lot (test_bearing_quality.SplitAndPlanTest.test_plan_marks_late_lot) ... ok
+test_plan_respects_capacity (test_bearing_quality.SplitAndPlanTest.test_plan_respects_capacity) ... ok
+test_plan_twice_is_error (test_bearing_quality.SplitAndPlanTest.test_plan_twice_is_error) ... ok
+test_split_equal_sizes (test_bearing_quality.SplitAndPlanTest.test_split_equal_sizes) ... ok
+test_split_exact_multiple (test_bearing_quality.SplitAndPlanTest.test_split_exact_multiple) ... ok
+test_split_single_lot (test_bearing_quality.SplitAndPlanTest.test_split_single_lot) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.001s
+
+OK
